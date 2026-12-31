@@ -1,0 +1,6 @@
+:root { --accent: #274f90; --wash: #e0ecff; --highlight: #f6db70; --paper: #f6f8ff; --panel: #fff; --line: #cbd8ed; --title: "Avenir Next", system-ui, sans-serif; }
+.hero { background: #deeaff; border-radius: 7px; border-top: 6px solid var(--accent); }
+.hero::after { border-radius: 0; background: repeating-linear-gradient(0deg, transparent 0 21px, #bad2fa 22px 25px, transparent 26px 34px); transform: rotate(-17deg); }
+.hero-detail { border-radius: 3px; }
+.calendar-entry { border-left: 5px solid var(--accent); }
+.draft-copy { white-space: pre-wrap; }

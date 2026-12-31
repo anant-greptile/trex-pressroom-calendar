@@ -1,0 +1,16 @@
+{
+  "name": "trex-pressroom-calendar",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "setup": "node setup.js",
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "luxon": "3.7.2"
+  }
+}
