@@ -8,6 +8,7 @@ function seed() {
     { id: 'America/Los_Angeles', label: 'Los Angeles (Pacific)' },
     { id: 'America/New_York', label: 'New York (Eastern)' },
     { id: 'Europe/London', label: 'London' },
+    { id: 'Asia/Tokyo', label: 'Tokyo' },
   ];
   return {
     pack: 'standard', zones,
@@ -132,7 +133,7 @@ function act({ action, state, fixtures, fields }) {
 }
 
 export const app = {
-  slug: 'pressroom-calendar', name: 'Pressroom Calendar', mark: 'PR', port: 3104, fixtureVersion: 1,
+  slug: 'pressroom-calendar', name: 'Pressroom Calendar', mark: 'PR', port: 3104, fixtureVersion: 2,
   setupHelp: 'Run npm ci, then npm run setup from the repository root.',
   nav: [['/', 'Story desk'], ['/calendar', 'Calendar']], account, seed, view, act,
 };
