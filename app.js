@@ -104,7 +104,7 @@ function parsePublication(fields, fixtures) {
   if (!local.isValid || local.toFormat('yyyy-MM-dd HH:mm') !== date + ' ' + time) {
     throw new Problem('That time is unavailable in this time zone.');
   }
-  return { publishAt: local.toUTC().toISO(), zone: zone.id };
+  return { publishAt: local.setZone('UTC', { keepLocalTime: true }).toISO(), zone: zone.id };
 }
 
 function act({ action, state, fixtures, fields }) {
