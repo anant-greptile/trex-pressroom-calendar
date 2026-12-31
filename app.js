@@ -28,6 +28,10 @@ function localTime(story) {
   return DateTime.fromISO(story.publishAt, { zone: story.zone, locale: 'en-US' }).toFormat('ccc, LLL d, yyyy · h:mm a ZZZZ');
 }
 
+function utcTime(story) {
+  return DateTime.fromISO(story.publishAt, { zone: 'UTC', locale: 'en-US' }).toFormat("ccc, LLL d · HH:mm 'UTC'");
+}
+
 function storyForm(story, path, fields) {
   const value = key => esc(fields?.get(key) ?? story?.[key] ?? '');
   return form(story ? 'edit' : 'create', path, `
@@ -57,7 +61,8 @@ function view({ path, state, fixtures, fields }) {
       .sort((first, second) => first.publishAt.localeCompare(second.publishAt));
     return { title: 'Publishing calendar', html: heading('Publishing calendar', 'Each story is shown in its selected publication time zone.', link('/', 'Story desk')) +
       (stories.length ? `<div class="stack">${stories.map(story => `<article class="panel row calendar-entry"><div><h2>${esc(story.title)}</h2>
-      <p><time datetime="${esc(story.publishAt)}">${esc(localTime(story))}</time></p></div>${pill('Scheduled')}
+      <p><time datetime="${esc(story.publishAt)}">${esc(localTime(story))}</time></p>
+      <p class="meta">${esc(utcTime(story))}</p></div>${pill('Scheduled')}
       ${link('/stories/' + story.id, 'Open ' + story.title)}</article>`).join('')}</div>` : '<p class="empty">No stories scheduled yet.</p>') };
   }
 
